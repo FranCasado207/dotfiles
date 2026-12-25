@@ -1,0 +1,18 @@
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 0;
+}
+window#waybar { background: #202326; color: #fcfcfc; }
+#image, #clock, #tray, #pulseaudio, #network, #bluetooth, #battery, #custom-power {
+  padding: 0 12px;
+}
+#image { font-size: 16px; color: #3daee9; }
+#image:hover, #pulseaudio:hover, #network:hover, #bluetooth:hover, #custom-power:hover {
+  background: #31363b;
+}
+#custom-power:hover { color: #da4453; }

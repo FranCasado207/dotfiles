@@ -1,0 +1,13 @@
+[Unit]
+Description=Waybar on Plasma
+After=plasma-plasmashell.service
+PartOf=plasma-plasmashell.service
+
+[Service]
+# give Plasma time to map its panels, so Waybar ends up above them
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/usr/bin/waybar
+Restart=on-failure
+
+[Install]
+WantedBy=plasma-plasmashell.service

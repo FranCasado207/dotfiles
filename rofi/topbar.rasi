@@ -1,0 +1,4 @@
+@import "flat.rasi"
+window { location: northwest; anchor: northwest; width: 360px; }
+inputbar { children: [ entry ]; }
+listview { lines: 12; }

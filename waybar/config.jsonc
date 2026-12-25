@@ -1,0 +1,48 @@
+{
+  "layer": "top",
+  "exclusive": false,
+  "margin-top": -30,
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+  "modules-left": ["image#launcher"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "pulseaudio", "network", "bluetooth", "battery", "custom/power"],
+
+  "image#launcher": {
+    "path": "/usr/share/icons/hicolor/scalable/apps/org.cachyos.hello.svg",
+    "size": 20,
+    "tooltip": false,
+    "on-click": "rofi -show drun -theme /home/francisco/.config/rofi/topbar.rasi"
+  },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "tray": { "icon-size": 16, "spacing": 8 },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "\uf026  muted",
+    "format-icons": ["\uf026", "\uf027", "\uf028"],
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "\uf1eb  {essid}",
+    "format-ethernet": "\uf0e8",
+    "format-disconnected": "\uf071  offline",
+    "tooltip-format": "{ifname}: {ipaddr}",
+    "on-click": "kcmshell6 kcm_networkmanagement"
+  },
+  "bluetooth": {
+    "format": "\uf294",
+    "format-disabled": "",
+    "format-connected": "\uf294  {num_connections}",
+    "on-click": "kcmshell6 kcm_bluetooth"
+  },
+  "battery": { "format": "\uf240  {capacity}%" },
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": false,
+    "on-click": "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptAll"
+  }
+}

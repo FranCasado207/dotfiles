@@ -1,0 +1,14 @@
+* { font: "JetBrainsMono Nerd Font 11"; background-color: transparent; text-color: #fcfcfc; margin: 0; padding: 0; spacing: 0; border: 0; border-radius: 0; }
+window { location: center; anchor: center; width: 480px; background-color: #202326; }
+mainbox { children: [ inputbar, message, listview ]; }
+inputbar { padding: 10px 12px; spacing: 8px; background-color: #31363b; children: [ prompt, entry ]; }
+prompt { text-color: #3daee9; }
+entry { placeholder: "Search"; placeholder-color: #a1a9b1; }
+message { padding: 7px 12px; }
+listview { lines: 10; columns: 1; fixed-height: true; }
+element { padding: 7px 12px; spacing: 10px; }
+element normal urgent, element alternate urgent { text-color: #f67400; }
+element normal active, element alternate active { text-color: #3daee9; }
+element selected { background-color: #3daee9; text-color: #fcfcfc; }
+element-icon { size: 1.3em; }
+element-text { text-color: inherit; vertical-align: 0.5; }

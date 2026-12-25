@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Top Bar Launcher
+Exec=rofi -show drun -theme /home/francisco/.config/rofi/topbar.rasi
+NoDisplay=true
+StartupNotify=false
+X-KDE-GlobalAccel-CommandShortcut=true
