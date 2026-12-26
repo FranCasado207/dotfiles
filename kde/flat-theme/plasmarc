@@ -1,0 +1,6 @@
+# The theme is solid colour: blur would only smear Waybar while desktops slide.
+[BlurBehindEffect]
+enabled=false
+
+[ContrastEffect]
+enabled=false

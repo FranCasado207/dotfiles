@@ -62,7 +62,11 @@ def panel():
     # including the 30px one hidden behind Waybar
     body = rect(0, 0, 36, 36, LINE) + rect(1, 1, 34, 34, BG)
     mask = rect(0, 0, 36, 36, BG)  # limits blur to the panel shape
-    return svg(nine("", 2, 32, body, 0) + nine("mask-", 2, 32, mask, 80) + hints("", 2, 2, 8, 8))
+    dock = nine("", 2, 32, body, 0) + nine("mask-", 2, 32, mask, 80)
+    # "north-" is used by top-edge panels: the ones behind Waybar. They must be
+    # see-through, as KWin raises them over it while switching desktops.
+    top = nine("north-", 2, 32, [], 160)
+    return svg(dock + top + hints("", 2, 2, 8, 8) + hints("north-", 2, 2, 8, 8))
 
 
 def tasks():

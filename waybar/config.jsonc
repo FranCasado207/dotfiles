@@ -5,8 +5,8 @@
   "position": "top",
   "height": 30,
   "spacing": 0,
-  "modules-left": ["image#launcher", "group/media", "group/desktops"],
-  "modules-center": ["clock"],
+  "modules-left": ["image#launcher", "group/desktops"],
+  "modules-center": ["clock", "group/media"],
   "modules-right": ["tray", "custom/notifications", "pulseaudio", "network", "battery", "custom/power"],
 
   "image#launcher": {
