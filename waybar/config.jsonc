@@ -5,21 +5,90 @@
   "position": "top",
   "height": 30,
   "spacing": 0,
-  "modules-left": ["image#launcher"],
+  "modules-left": ["image#launcher", "group/media", "group/desktops"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "pulseaudio", "network", "bluetooth", "battery", "custom/power"],
+  "modules-right": ["tray", "custom/notifications", "pulseaudio", "network", "battery", "custom/power"],
 
   "image#launcher": {
     "path": "/usr/share/icons/hicolor/scalable/apps/org.cachyos.hello.svg",
     "size": 20,
     "tooltip": false,
-    "on-click": "rofi -show drun -theme /home/francisco/.config/rofi/topbar.rasi"
+    "on-click": "/home/francisco/.config/rofi/toggle-launcher.sh"
+  },
+  "group/desktops": {
+    "orientation": "inherit",
+    "modules": ["custom/desktop1", "custom/desktop2", "custom/desktop3", "custom/desktop4", "custom/desktop5", "custom/desktop6"]
+  },
+  "custom/desktop1": {
+    "exec": "~/.config/waybar/desktop.sh show 1",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 1",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "custom/desktop2": {
+    "exec": "~/.config/waybar/desktop.sh show 2",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 2",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "custom/desktop3": {
+    "exec": "~/.config/waybar/desktop.sh show 3",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 3",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "custom/desktop4": {
+    "exec": "~/.config/waybar/desktop.sh show 4",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 4",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "custom/desktop5": {
+    "exec": "~/.config/waybar/desktop.sh show 5",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 5",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "custom/desktop6": {
+    "exec": "~/.config/waybar/desktop.sh show 6",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/desktop.sh go 6",
+    "on-scroll-up": "~/.config/waybar/desktop.sh prev",
+    "on-scroll-down": "~/.config/waybar/desktop.sh next"
+  },
+  "group/media": {
+    "orientation": "inherit",
+    "modules": ["custom/media-icon", "custom/media-title"]
+  },
+  "custom/media-icon": {
+    "exec": "~/.config/waybar/media.sh icon",
+    "return-type": "json",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/media.sh toggle"
+  },
+  "custom/media-title": {
+    "exec": "~/.config/waybar/media.sh title",
+    "return-type": "json",
+    "escape": true,
+    "max-length": 60,
+    "on-click": "~/.config/waybar/open-player.sh"
+  },
+  "custom/notifications": {
+    "exec": "~/.config/waybar/notifications.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/waybar/notifications.sh toggle"
   },
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
-  "tray": { "icon-size": 16, "spacing": 8 },
+  "tray": { "icon-size": 18, "spacing": 12 },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "\uf026  muted",
@@ -27,17 +96,11 @@
     "on-click": "pavucontrol"
   },
   "network": {
-    "format-wifi": "\uf1eb  {essid}",
-    "format-ethernet": "\uf0e8",
+    "format-wifi": "\uf1eb  {ipaddr}",
+    "format-ethernet": "\uf0e8  {ipaddr}",
     "format-disconnected": "\uf071  offline",
-    "tooltip-format": "{ifname}: {ipaddr}",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
     "on-click": "kcmshell6 kcm_networkmanagement"
-  },
-  "bluetooth": {
-    "format": "\uf294",
-    "format-disabled": "",
-    "format-connected": "\uf294  {num_connections}",
-    "on-click": "kcmshell6 kcm_bluetooth"
   },
   "battery": { "format": "\uf240  {capacity}%" },
   "custom/power": {

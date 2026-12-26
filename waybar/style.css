@@ -1,5 +1,5 @@
 * {
-  font-family: "JetBrainsMono Nerd Font";
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font";
   font-size: 13px;
   border: none;
   border-radius: 0;
@@ -8,11 +8,18 @@
   min-height: 0;
 }
 window#waybar { background: #202326; color: #fcfcfc; }
-#image, #clock, #tray, #pulseaudio, #network, #bluetooth, #battery, #custom-power {
-  padding: 0 12px;
+#image, #clock, #pulseaudio, #network, #battery, #custom-power, #custom-notifications, #custom-media-icon, #custom-media-title {
+  padding: 0 8px;
 }
 #image { font-size: 16px; color: #3daee9; }
-#image:hover, #pulseaudio:hover, #network:hover, #bluetooth:hover, #custom-power:hover {
+#image:hover, #pulseaudio:hover, #network:hover, #custom-power:hover, #custom-notifications:hover, #media:hover {
   background: #31363b;
 }
 #custom-power:hover { color: #da4453; }
+#custom-media-icon { padding-right: 6px; }
+#custom-media-title { padding-left: 6px; }
+#custom-desktop1, #custom-desktop2, #custom-desktop3, #custom-desktop4, #custom-desktop5, #custom-desktop6 { padding: 0 8px; color: #7f8a93; font-size: 10px; }
+#custom-desktop1.active, #custom-desktop2.active, #custom-desktop3.active, #custom-desktop4.active, #custom-desktop5.active, #custom-desktop6.active { color: #3daee9; }
+#custom-desktop1:hover, #custom-desktop2:hover, #custom-desktop3:hover, #custom-desktop4:hover, #custom-desktop5:hover, #custom-desktop6:hover { background: #31363b; color: #fcfcfc; }
+#tray { padding: 0 8px; }
+#tray > widget:hover { -gtk-icon-effect: highlight; background: #31363b; }

@@ -1,4 +1,34 @@
 @import "flat.rasi"
 window { location: northwest; anchor: northwest; width: 360px; }
+mainbox { children: [ inputbar, listview, footer ]; }
 inputbar { children: [ entry ]; }
 listview { lines: 12; }
+footer {
+    orientation: horizontal;
+    expand: false;
+    padding: 8px 12px;
+    spacing: 14px;
+    background-color: #31363b;
+    children: [ icon-avatar, textbox-username, icon-power ];
+}
+icon-avatar {
+    expand: false;
+    size: 32px;
+    filename: "/var/lib/AccountsService/icons/francisco";
+}
+textbox-username {
+    expand: true;
+    content: "francisco";
+    vertical-align: 0.5;
+}
+/* one string per line: rofi reads from the first quote to the last on a line */
+icon-power {
+    expand: false;
+    size: 18px;
+    padding: 7px;
+    background-color: #454b52;
+    vertical-align: 0.5;
+    cursor: pointer;
+    filename: "/home/francisco/.config/rofi/power.svg";
+    action: "kb-custom-2";
+}
